@@ -1,0 +1,120 @@
+{
+  "as_of": "2025-12-31",
+  "first_observation": "2015-01-02",
+  "observations": 2750,
+  "joint_scenarios": 5488,
+  "hard_limit_mm": 8,
+  "origination_target_mm": 6.8,
+  "terms": [
+    {
+      "option": "Existing only",
+      "cash_mm": 0.0,
+      "haircut_pct": 2.0,
+      "short_share_pct": 0.0,
+      "collateral_mm": 0.0,
+      "headroom_mm": 5.668946379582351,
+      "parallel_boundary_bp": 111.90472369344207,
+      "scenario": "2022-05-27 to 2022-06-13",
+      "family": "10-session replay",
+      "exposure_mm": 2.331053620417649,
+      "sessions": 10
+    },
+    {
+      "option": "Desk request",
+      "cash_mm": 150,
+      "haircut_pct": 2.0,
+      "short_share_pct": 0.0,
+      "collateral_mm": 153.06122448979593,
+      "headroom_mm": -10.154201980579735,
+      "parallel_boundary_bp": 51.888079156924505,
+      "scenario": "Disorderly steepener",
+      "family": "Disorderly steepener",
+      "exposure_mm": 18.154201980579735,
+      "sessions": 10
+    },
+    {
+      "option": "Hard-limit floor",
+      "cash_mm": 150,
+      "haircut_pct": 9.25,
+      "short_share_pct": 0.0,
+      "collateral_mm": 165.28925619834712,
+      "headroom_mm": 0.319991938444276,
+      "parallel_boundary_bp": 80.92443333589472,
+      "scenario": "Disorderly steepener",
+      "family": "Disorderly steepener",
+      "exposure_mm": 7.680008061555724,
+      "sessions": 10
+    },
+    {
+      "option": "Committee quote",
+      "cash_mm": 150,
+      "haircut_pct": 10.0,
+      "short_share_pct": 0.0,
+      "collateral_mm": 166.66666666666666,
+      "headroom_mm": 1.4998436672538702,
+      "parallel_boundary_bp": 84.123314016324,
+      "scenario": "Disorderly steepener",
+      "family": "Disorderly steepener",
+      "exposure_mm": 6.50015633274613,
+      "sessions": 10
+    },
+    {
+      "option": "Resize ticket",
+      "cash_mm": 61.0,
+      "haircut_pct": 2.0,
+      "short_share_pct": 0.0,
+      "collateral_mm": 62.244897959183675,
+      "headroom_mm": 1.2107933201308958,
+      "parallel_boundary_bp": 74.72929849973298,
+      "scenario": "Disorderly steepener",
+      "family": "Disorderly steepener",
+      "exposure_mm": 6.789206679869104,
+      "sessions": 10
+    },
+    {
+      "option": "Substitute collateral",
+      "cash_mm": 150,
+      "haircut_pct": 2.0,
+      "short_share_pct": 54.0,
+      "collateral_mm": 153.06122448979593,
+      "headroom_mm": 1.405707822707292,
+      "parallel_boundary_bp": 73.06063007854391,
+      "scenario": "Disorderly steepener",
+      "family": "Disorderly steepener",
+      "exposure_mm": 6.594292177292708,
+      "sessions": 10
+    }
+  ],
+  "netting_control": {
+    "invalid_pooled_peak_mm": 7.6161108284421175,
+    "invalid_pooled_scenario": "Disorderly steepener",
+    "request_binding_scenario": "Disorderly steepener",
+    "existing_receiving_signed_mm": -1.0002844812921152,
+    "other_signed_mm": -10.538091152137618,
+    "other_positive_mm": 0.0,
+    "ticket_claim_mm": 150.2625,
+    "ticket_liquidation_proceeds_mm": 131.10801353812815
+  },
+  "backtest": [
+    {
+      "model": "Historical simulation",
+      "windows": 449,
+      "exceptions": 7,
+      "exception_rate_pct": 1.55902004454343,
+      "wilson95_lower_pct": 0.7571965884913096,
+      "wilson95_upper_pct": 3.1826941775082283,
+      "mean_forecast_pct": 5.342199722821501,
+      "pinball_bp": 7.474986243961998
+    },
+    {
+      "model": "EWMA delta-normal",
+      "windows": 449,
+      "exceptions": 3,
+      "exception_rate_pct": 0.6681514476614699,
+      "wilson95_lower_pct": 0.22748666238472173,
+      "wilson95_upper_pct": 1.945781405058485,
+      "mean_forecast_pct": 4.996910192876984,
+      "pinball_bp": 5.347490640004556
+    }
+  ]
+}

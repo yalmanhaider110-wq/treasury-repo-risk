@@ -1,0 +1,7 @@
+option,cash_mm,haircut_pct,short_share_pct,collateral_mm,headroom_mm,parallel_boundary_bp,scenario,family,exposure_mm,sessions
+Existing only,0.0,2.0,0.0,0.0,5.668946379582351,111.90472369344207,2022-05-27 to 2022-06-13,10-session replay,2.331053620417649,10
+Desk request,150,2.0,0.0,153.06122448979593,-10.154201980579735,51.888079156924505,Disorderly steepener,Disorderly steepener,18.154201980579735,10
+Hard-limit floor,150,9.25,0.0,165.28925619834712,0.319991938444276,80.92443333589472,Disorderly steepener,Disorderly steepener,7.680008061555724,10
+Committee quote,150,10.0,0.0,166.66666666666666,1.4998436672538702,84.123314016324,Disorderly steepener,Disorderly steepener,6.50015633274613,10
+Resize ticket,61.0,2.0,0.0,62.244897959183675,1.2107933201308958,74.72929849973298,Disorderly steepener,Disorderly steepener,6.789206679869104,10
+Substitute collateral,150,2.0,54.0,153.06122448979593,1.405707822707292,73.06063007854391,Disorderly steepener,Disorderly steepener,6.594292177292708,10

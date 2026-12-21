@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Treasury repo | Collateral review</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #152e37;
+        --muted: #435c63;
+        --teal: #00675f;
+        --rust: #a63e25;
+        --rule: #c8d4cf;
+        --paper: #f5f4ee;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(1170px, 100%);
+        margin: auto;
+        padding: 38px clamp(18px, 4vw, 58px);
+      }
+      header {
+        border-top: 5px solid var(--ink);
+        padding-top: 15px;
+      }
+      .line {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: var(--muted);
+        font:
+          600 12px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 0.05em;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(39px, 5.5vw, 76px) / 1.1 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+        margin: 20px 0 10px;
+      }
+      .intro {
+        max-width: 780px;
+        font-size: 17px;
+        color: var(--muted);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.8fr);
+        gap: 42px;
+        margin-top: 30px;
+      }
+      section {
+        border-top: 1px solid var(--ink);
+        padding-top: 14px;
+      }
+      h2 {
+        font:
+          normal 27px/1.2 Georgia,
+          serif;
+        margin-bottom: 14px;
+      }
+      label {
+        font-weight: 600;
+      }
+      #presets {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin: 8px 0 20px;
+      }
+      #presets button {
+        padding: 8px 6px;
+        border: 1px solid var(--rule);
+        background: transparent;
+        color: var(--ink);
+        font:
+          600 12px/1.35 system-ui,
+          sans-serif;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+      #presets button[aria-pressed="true"] {
+        color: white;
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      #presets button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 1px;
+      }
+      .control {
+        margin: 18px 0;
+      }
+      .control label {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .control output {
+        font-variant-numeric: tabular-nums;
+        color: var(--teal);
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--teal);
+        margin: 9px 0;
+      }
+      .note,
+      .source {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 12px 0;
+      }
+      .metric {
+        border-left: 3px solid var(--teal);
+        padding: 3px 14px;
+      }
+      .metric span {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.035em;
+        color: var(--muted);
+      }
+      .metric strong {
+        display: block;
+        font:
+          normal clamp(31px, 3.5vw, 50px) / 1.2 Georgia,
+          serif;
+      }
+      #status {
+        font-size: 14px;
+        font-weight: 650;
+        margin: 13px 0;
+        color: var(--teal);
+      }
+      #status[data-state="breach"] {
+        color: var(--rust);
+      }
+      #status[data-state="watch"] {
+        color: #785700;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 5px;
+        border-bottom: 1px solid var(--rule);
+      }
+      th {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      th:last-child,
+      td:last-child {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      td small {
+        display: block;
+        color: var(--muted);
+      }
+      .meter {
+        display: inline-block;
+        vertical-align: middle;
+        width: 70%;
+        height: 7px;
+        background: #dce4df;
+      }
+      .fill {
+        display: block;
+        height: 100%;
+        background: #4e827c;
+      }
+      .hot {
+        background: var(--rust);
+      }
+      .extra {
+        margin-top: 22px;
+        border-top: 1px solid var(--rule);
+        padding-top: 12px;
+      }
+      .source {
+        margin-top: 26px;
+        border-top: 1px solid var(--ink);
+        padding-top: 10px;
+      }
+      @media (max-width: 740px) {
+        main {
+          padding-top: 20px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .line {
+          flex-wrap: wrap;
+        }
+        .control {
+          margin: 10px 0;
+        }
+        h1 {
+          margin-top: 12px;
+        }
+        .metrics {
+          gap: 8px;
+        }
+      }
+      @media (max-width: 420px) {
+        .metric {
+          padding-left: 8px;
+        }
+        th,
+        td {
+          padding: 8px 2px;
+        }
+        th:nth-child(2),
+        td:nth-child(2) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="line">
+          <span>SECURITIES FINANCING / CREDIT COMMITTEE</span
+          ><span id="asof"></span>
+        </div>
+        <h1>Treasury collateral review</h1>
+        <p class="intro">
+          Set the cash advance, haircut and collateral mix. Each quote is tested
+          across the same historical and hypothetical close-outs for one
+          simulated borrower.
+        </p>
+      </header>
+      <div class="layout">
+        <section>
+          <h2>Term sheet</h2>
+          <strong id="preset-label">Compare terms</strong>
+          <div id="presets" role="group" aria-labelledby="preset-label"></div>
+          <div class="control">
+            <label for="cash"
+              >New cash advance <output id="cashOut" for="cash"></output></label
+            ><input type="range" id="cash" min="0" max="250" step="1" />
+          </div>
+          <div class="control">
+            <label for="haircut"
+              >Opening haircut
+              <output id="haircutOut" for="haircut"></output></label
+            ><input type="range" id="haircut" min="0" max="20" step=".25" />
+          </div>
+          <div class="control">
+            <label for="share"
+              >Two-year collateral weight
+              <output id="shareOut" for="share"></output></label
+            ><input type="range" id="share" min="0" max="100" step="1" />
+          </div>
+          <p class="note">
+            Weights use opening market value. The remaining collateral is a
+            30-year Treasury proxy. Existing trades stay in their original legal
+            agreements.
+          </p>
+        </section>
+        <section>
+          <h2>Limit decision</h2>
+          <div class="metrics">
+            <div class="metric">
+              <span>Peak unsecured exposure</span><strong id="peak"></strong>
+            </div>
+            <div class="metric">
+              <span>Hard-limit headroom</span><strong id="room"></strong>
+            </div>
+          </div>
+          <p id="status" role="status" aria-live="polite"></p>
+          <table aria-label="Worst exposure by scenario family">
+            <thead>
+              <tr>
+                <th scope="col">Scenario family</th>
+                <th scope="col">Relative severity</th>
+                <th scope="col">Exposure</th>
+              </tr>
+            </thead>
+            <tbody id="stress"></tbody>
+          </table>
+          <p class="extra" id="terms"></p>
+          <p class="note" id="net"></p>
+        </section>
+      </div>
+      <p class="source" id="foot"></p>
+    </main>
+    <script>
+      "use strict";
+      const data = __SCENARIO_PAYLOAD__;
+      const el = (id) => document.getElementById(id);
+      const money = (n) =>
+        (n < 0 ? "−" : "") + "$" + Math.abs(n).toFixed(2) + "m";
+      const limit = data.case.exposure_limit_mm,
+        target = (limit * data.case.origination_target_pct_of_limit) / 100;
+      el("asof").textContent = "CASE DATE  " + data.case.case_date;
+      el("foot").textContent =
+        "Source: U.S. Treasury par yields. " +
+        data.names.length.toLocaleString() +
+        " joint scenarios. Exposure assumes borrower default, zero unsecured recovery and no further margin until liquidation. All limits, agreements and trades are illustrative.";
+      for (const term of data.terms) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = term.option;
+        button.onclick = () => preset(term.option);
+        el("presets").append(button);
+      }
+      function selectTerm(name) {
+        for (const button of el("presets").children) {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.textContent === name),
+          );
+        }
+      }
+      function render() {
+        const cash = Number(el("cash").value),
+          h = Number(el("haircut").value) / 100,
+          w = Number(el("share").value) / 100;
+        el("cashOut").textContent = "$" + cash + "m";
+        el("haircutOut").textContent = (100 * h).toFixed(2) + "%";
+        el("shareOut").textContent = (100 * w).toFixed(0) + "%";
+        const peaks = data.families.map(() => ({ value: -1, i: 0 }));
+        let pooled = 0;
+        data.coeff.forEach(
+          ([receiving, other, otherSigned, claim, long, short], i) => {
+            const residual =
+              receiving +
+              cash * (claim - ((1 - w) * long + w * short) / (1 - h));
+            const exposure = other + Math.max(0, residual);
+            const g = data.groups[i];
+            if (exposure > peaks[g].value) peaks[g] = { value: exposure, i };
+            pooled = Math.max(pooled, residual + otherSigned);
+          },
+        );
+        const peak = Math.max(...peaks.map((p) => p.value));
+        el("peak").textContent = money(peak);
+        el("room").textContent = money(limit - peak);
+        const state =
+          peak > limit ? "breach" : peak > target ? "watch" : "clear";
+        el("status").dataset.state = state;
+        el("status").textContent =
+          {
+            breach: "Outside hard limit",
+            watch: "Within hard limit; above origination target",
+            clear: "Inside origination target",
+          }[state] +
+          " · target " +
+          money(target) +
+          " / limit " +
+          money(limit);
+        const body = el("stress");
+        body.replaceChildren();
+        peaks.forEach((p, g) => {
+          const row = body.insertRow(),
+            name = row.insertCell();
+          name.textContent = data.families[g];
+          if (data.families[g] !== data.names[p.i]) {
+            const date = document.createElement("small");
+            date.textContent = data.names[p.i];
+            name.append(date);
+          }
+          const track = document.createElement("span"),
+            bar = document.createElement("span");
+          track.className = "meter";
+          track.setAttribute("aria-hidden", "true");
+          bar.className = "fill" + (p.value > limit ? " hot" : "");
+          bar.style.width = (100 * p.value) / Math.max(limit, peak) + "%";
+          track.append(bar);
+          row.insertCell().append(track);
+          row.insertCell().textContent = money(p.value);
+        });
+        el("terms").textContent =
+          "Opening collateral required: " + money(cash / (1 - h)) + ".";
+        el("net").textContent =
+          "Pooling both legal agreements would report a peak of " +
+          money(pooled) +
+          ". The decision uses a separate exposure floor for each agreement.";
+      }
+      function preset(label) {
+        const t = data.terms.find((x) => x.option === label);
+        if (!t) return;
+        selectTerm(label);
+        el("cash").value = t.cash_mm;
+        el("haircut").value = t.haircut_pct;
+        el("share").value = t.short_share_pct;
+        render();
+      }
+      for (const id of ["cash", "haircut", "share"])
+        el(id).oninput = () => {
+          selectTerm(null);
+          render();
+        };
+      preset("Desk request");
+    </script>
+  </body>
+</html>

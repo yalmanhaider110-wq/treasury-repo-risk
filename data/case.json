@@ -1,0 +1,120 @@
+{
+  "case_date": "2025-12-31",
+  "exposure_limit_mm": 8,
+  "repo_rate_pct": 4.5,
+  "haircut_step_pct": 0.25,
+  "ticket": {
+    "cash_mm": 150,
+    "haircut_pct": 2,
+    "tenor_years": 30,
+    "substitute_years": 2,
+    "agreement": "Master A"
+  },
+  "positions": [
+    {
+      "agreement": "Master A",
+      "tenor_years": 5,
+      "cash_mm": 140,
+      "haircut_pct": 3.5
+    },
+    {
+      "agreement": "Master A",
+      "tenor_years": 10,
+      "cash_mm": 120,
+      "haircut_pct": 4.5
+    },
+    {
+      "agreement": "Master B",
+      "tenor_years": 2,
+      "cash_mm": 200,
+      "haircut_pct": 5
+    },
+    {
+      "agreement": "Master B",
+      "tenor_years": 5,
+      "cash_mm": 50,
+      "haircut_pct": 4
+    }
+  ],
+  "cost_tenors": [
+    2,
+    5,
+    10,
+    30
+  ],
+  "historical_sale_cost_bp": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "scenarios": [
+    {
+      "name": "Parallel selloff",
+      "sessions": 5,
+      "calendar_days": 7,
+      "shock_bp": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "sale_cost_bp": [
+        4,
+        8,
+        14,
+        30
+      ]
+    },
+    {
+      "name": "Disorderly steepener",
+      "sessions": 10,
+      "calendar_days": 14,
+      "shock_bp": [
+        10,
+        12,
+        15,
+        22,
+        35,
+        47,
+        65,
+        85,
+        95
+      ],
+      "sale_cost_bp": [
+        7,
+        12,
+        22,
+        55
+      ]
+    },
+    {
+      "name": "Front-end repricing",
+      "sessions": 10,
+      "calendar_days": 14,
+      "shock_bp": [
+        125,
+        122,
+        120,
+        105,
+        90,
+        70,
+        55,
+        35,
+        30
+      ],
+      "sale_cost_bp": [
+        10,
+        15,
+        25,
+        45
+      ]
+    }
+  ],
+  "origination_target_pct_of_limit": 85
+}

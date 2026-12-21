@@ -1,0 +1,31 @@
+option,family,scenario,exposure_mm,days
+Existing only,5-session replay,2015-01-02 to 2015-01-09,0.0,7
+Existing only,10-session replay,2022-05-27 to 2022-06-13,2.331053620417649,17
+Existing only,Parallel selloff,Parallel selloff,0.0,7
+Existing only,Disorderly steepener,Disorderly steepener,0.0,14
+Existing only,Front-end repricing,Front-end repricing,1.473334235786301,14
+Desk request,5-session replay,2025-04-04 to 2025-04-11,4.853315038174972,7
+Desk request,10-session replay,2022-05-27 to 2022-06-13,10.274393449594326,17
+Desk request,Parallel selloff,Parallel selloff,10.928157291797618,7
+Desk request,Disorderly steepener,Disorderly steepener,18.154201980579735,14
+Desk request,Front-end repricing,Front-end repricing,6.383246714799702,14
+Hard-limit floor,5-session replay,2015-01-02 to 2015-01-09,0.0,7
+Hard-limit floor,10-session replay,2015-01-02 to 2015-01-16,0.0,14
+Hard-limit floor,Parallel selloff,Parallel selloff,0.0,7
+Hard-limit floor,Disorderly steepener,Disorderly steepener,7.680008061555724,14
+Hard-limit floor,Front-end repricing,Front-end repricing,0.0,14
+Committee quote,5-session replay,2015-01-02 to 2015-01-09,0.0,7
+Committee quote,10-session replay,2015-01-02 to 2015-01-16,0.0,14
+Committee quote,Parallel selloff,Parallel selloff,0.0,7
+Committee quote,Disorderly steepener,Disorderly steepener,6.50015633274613,14
+Committee quote,Front-end repricing,Front-end repricing,0.0,14
+Resize ticket,5-session replay,2022-06-07 to 2022-06-14,0.7966650994122952,7
+Resize ticket,10-session replay,2022-05-27 to 2022-06-13,5.5613451509494976,17
+Resize ticket,Parallel selloff,Parallel selloff,4.251751333348456,7
+Resize ticket,Disorderly steepener,Disorderly steepener,6.789206679869104,14
+Resize ticket,Front-end repricing,Front-end repricing,3.4700319772517507,14
+Substitute collateral,5-session replay,2022-06-07 to 2022-06-14,0.597627014435389,7
+Substitute collateral,10-session replay,2022-05-27 to 2022-06-13,5.985205130789422,17
+Substitute collateral,Parallel selloff,Parallel selloff,4.245561124611874,7
+Substitute collateral,Disorderly steepener,Disorderly steepener,6.594292177292708,14
+Substitute collateral,Front-end repricing,Front-end repricing,4.173823583338,14
